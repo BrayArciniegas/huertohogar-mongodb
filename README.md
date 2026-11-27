@@ -1,46 +1,34 @@
 # HuertoHogar - Evaluación Parcial 3 (BDY1103)
 
-Modelo de datos no relacional **documental y embebido** en MongoDB, manipulado con operaciones CRUD.
+HuertoHogar usa un enfoque **híbrido**: la base relacional (Oracle, evaluaciones 1 y 2) y una base no relacional.
+En esta evaluación se implementa **solo la parte no relacional**: un modelo **documental embebido** en MongoDB.
 
-## Estructura
+## Tareas
+
+| Colección | Quién | Tarea |
+|---|---|---|
+| `pedidos` | Bryam | Datos, CRUD y capturas |
+| `productos` | Jazmín | Datos, CRUD y capturas |
+
+Base de datos: `huertohogar`.
+
+## Acuerdos comunes
+
+- Modelo embebido, sin `$lookup`.
+- Los `_id` los definimos nosotros.
+- Cada colección muestra: `insertOne`, `insertMany`, `find`, `findOne`, `$gt`, `$lt`, `$and`, `$or`, `$not`,
+  `updateOne`, `updateMany`, `$set`, `$inc`, `$push`, `$pull`, `$` (posicional), `replaceOne`, `deleteOne`, `deleteMany`.
+
+## Scripts de pedidos
+
+1. Abrir MongoDB Compass, conectar a `mongodb://localhost:27017` y abrir `_MONGOSH`.
+2. Pegar **todo** `scripts/01_datos.js`. Debe responder `4`.
+3. De `scripts/02_crud_pedidos.js`, pegar primero la línea `var p = ...` y después **una instrucción a la vez**.
+
+## Carpetas
 
 | Carpeta | Contenido |
 |---|---|
-| `scripts/` | Carga de datos y operaciones CRUD |
+| `scripts/` | Datos y operaciones CRUD |
 | `docs/` | Informe y presentación |
 | `capturas/` | Pantallazos de las pruebas |
-
-## Scripts
-
-| Archivo | Qué hace | Responsable |
-|---|---|---|
-| `01_datos.js` | Borra y vuelve a crear las colecciones con los datos | Bryam |
-| `02_crud_create_update.js` | insertOne, insertMany, updateOne, updateMany, $set, $inc, $push, $pull, $, replaceOne | Bryam |
-| `03_crud_read_delete.js` | find, findOne, $gt, $lt, $and, $or, $not, deleteOne, deleteMany | Jazmín |
-
-## Cómo cargar los datos
-
-1. Tener MongoDB Community Server instalado y el servicio iniciado.
-2. Abrir MongoDB Compass y conectar a `mongodb://localhost:27017`.
-3. Abrir la consola `_MONGOSH`.
-4. Pegar **todo** el contenido de `scripts/01_datos.js` y presionar Enter.
-5. Debe responder: `{ productos: 9, clientes: 4, pedidos: 4 }`
-
-Se puede ejecutar las veces que se quiera: siempre deja los datos como al principio.
-
-## Modelo
-
-| Colección | Documento | Embebido |
-|---|---|---|
-| `productos` | `_id` = código (`"FR001"`) | `categoria`, `atributos` |
-| `clientes` | `_id` = número | `direcciones` |
-| `pedidos` | `_id` = número | `cliente`, `sucursal`, `items`, `historial_estados` |
-
-## Reglas para los dos
-
-- Usar los mismos nombres de colecciones, campos e `_id`.
-- Los `_id` los definimos nosotros.
-- No usar `$lookup`: el modelo es solo embebido.
-- Antes de las pruebas, volver a cargar `01_datos.js`.
-- Hacer `git pull` antes de trabajar.
-- No editar el mismo archivo Word al mismo tiempo.
