@@ -25,10 +25,15 @@ Base de datos: `huertohogar`.
 2. Pegar **todo** `scripts/01_datos.js`. Debe responder `4`.
 3. De `scripts/02_crud_pedidos.js`, pegar primero la línea `var p = ...` y después **una instrucción a la vez**.
 
+## Scripts de productos
+
+1. Si la colección ya tiene datos, vaciarla primero: `db.getSiblingDB("huertohogar").productos.drop()`.
+2. Pegar **todo** `scripts/03_datos_productos.js`. Debe responder `8`.
+3. De `scripts/04_crud_productos.js`, pegar primero la línea `var p = ...` y después **una instrucción a la vez**.
+
 ## Carpetas
 
 | Carpeta | Contenido |
 |---|---|
 | `scripts/` | Datos y operaciones CRUD |
-| `docs/` | Informe y presentación |
 | `capturas/` | Pantallazos de las pruebas |
